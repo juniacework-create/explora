@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Just ON and OFF</title>
+<style>
+body{margin:0;font:1.1rem/1.65 Arial,sans-serif;background:#1f0f1f;color:#fff}
+section,header{padding:3.5rem max(1.2rem,calc(50% - 20rem))}
+h1{font-size:clamp(2rem,8vw,3.6rem);line-height:1.1}h2{font-size:1.9rem;line-height:1.2}
+.pink{background:#d6136b}.blue{background:#8a1c5c}.green{background:#00695c}.purple{background:#6a1fb5}.red{background:#b8321b}
+.yellow{background:#b23a0a}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;background:#fff;color:#1f0f1f;padding:1rem;border-radius:14px;margin:1rem 0}
+button{width:3.2rem;height:3.2rem;border:0;border-radius:8px;background:#6b5a66;color:#fff;font:bold 1.2rem Arial;cursor:pointer}
+button[aria-pressed=true]{background:#3df5a7;color:#1f0f1f;box-shadow:0 0 0 3px #ff5400}
+button.w{width:auto;padding:0 1rem}button:focus-visible{outline:4px solid #ff8a3d}
+#screen{display:grid;grid-template-columns:repeat(8,2rem);gap:3px}#screen button{width:2rem;height:2rem;border-radius:3px}
+li.now{font-weight:bold;background:#3df5a7;color:#1f0f1f}
+svg{display:block;width:100%;max-width:20rem;margin:1.5rem auto;font:bold 16px Arial}
+.blink{animation:b 1.6s steps(1) infinite}@keyframes b{50%{opacity:.15}}
+.flow{stroke-dasharray:6 10;animation:f 1s linear infinite}@keyframes f{to{stroke-dashoffset:-16}}
+@media(prefers-reduced-motion:reduce){.blink,.flow{animation:none}}
+</style>
+</head>
+<body>
+<header><h1>Did you know your phone or PC does everything with just two states of electricity: ON and OFF?</h1><p>Games, photos, music, this very page. ALL of it! When I was about 7, I found a book at school about how computers were built. I read it in one sitting, even the parts I didn't get yet. Come, let me show you what grabbed me.</p><svg viewBox="0 0 200 140" role="img" aria-label="An electric signal jumping between ON and OFF"><path d="M45 110H65V40H95V110H125V40H155V110H190" fill="none" stroke="#3df5a7" stroke-width="7" stroke-linejoin="round"/><path class="flow" d="M45 110H65V40H95V110H125V40H155V110H190" fill="none" stroke="#fff" stroke-width="3"/><g fill="#fff"><text x="5" y="45">ON</text><text x="5" y="115">OFF</text><text x="75" y="28">1</text><text x="105" y="134">0</text><text x="135" y="28">1</text></g></svg></header>
+<section class="blue"><h2>Start with one switch</h2><p>Flip a light switch. Click, ON. Click, OFF. Boring? Wait! Call ON <b>1</b> and OFF <b>0</b> and you've just made a <b>bit</b>. One bit can only say yes or no. Now imagine BILLIONS of them working together. Go on, tap your first one.</p><div class="row" id="one"></div></section>
+<section class="red"><h2>First came glass and glow: vacuum tubes</h2><svg viewBox="0 0 200 140" role="img" aria-label="A vacuum tube: electrons rise from a hot filament through a grid to a plate"><rect x="55" y="5" width="90" height="125" rx="42" fill="#ffffff33" stroke="#fff" stroke-width="3"/><rect x="75" y="28" width="50" height="8" fill="#3df5a7"/><path d="M70 70H130" stroke="#fff" stroke-width="3" stroke-dasharray="6"/><path d="M75 108q12-18 25 0t25 0" fill="none" stroke="#ff5400" stroke-width="5"/><path class="flow" d="M88 100V40M100 100V40M112 100V40" stroke="#3df5a7" stroke-width="3"/></svg><p>But who can flip billions of switches? No finger is fast enough! So people made electricity flip itself, with the <b>vacuum tube</b>: a glass bulb with the air sucked out. A hot filament throws off electrons, and a grid lets them through or stops them. No hand needed!</p><p>And what a monster it built! ENIAC, finished in 1945, used about 18,000 tubes, filled a room and weighed about 30 tons. The tubes got hot, gulped power and kept burning out. There had to be a better way.</p></section>
+<section class="yellow"><h2>Then the tiny hero: the transistor</h2><svg viewBox="0 0 200 140" role="img" aria-label="A transistor: the gate lets current flow from source to drain"><rect x="20" y="70" width="160" height="50" rx="8" fill="#1f0f1f"/><rect x="30" y="70" width="40" height="22" fill="#ff8a3d"/><rect x="130" y="70" width="40" height="22" fill="#ff8a3d"/><rect x="72" y="45" width="56" height="18" fill="#d6136b"/><path class="flow" d="M50 81H150" stroke="#ff5400" stroke-width="5"/><g fill="#1f0f1f"><text x="80" y="35">gate</text><text x="22" y="137">source</text><text x="138" y="137">drain</text></g></svg><p>Then came the hero! In 1947, John Bardeen, Walter Brattain and William Shockley’s team at Bell Labs gave the world the <b>transistor</b>. The same job as that hungry tube, but solid, small and tough. One signal at the gate, and the path opens.</p><p>And guess what it's mostly made of? Silicon, which comes from SAND! Add tiny amounts of other elements and we decide when it lets current through. Sand that obeys you!</p></section>
+<section class="purple"><h2>Switches that make decisions</h2><p>Here's where switches start to <b>think</b>. Join a few transistors and you get a <b>logic gate</b>. AND says yes only if both are on. OR is happy with at least one. XOR wants exactly one. Tiny questions, but stack millions and wow. Test them yourself:</p><div class="row" id="two"></div><p id="gates" aria-live="polite"></p></section>
+<section class="green"><h2>Numbers and letters</h2><p>Now line up 8 bits. That's a <b>byte</b>, with 256 patterns! Each place is worth double the next: 128, 64, 32, 16, 8, 4, 2, 1. The letter A is 65, so it hides as 01000001. Can you unlock it?</p><div class="row" id="c"></div><p id="letter" aria-live="polite"></p></section>
+<section class="pink"><h2>Now the switches do maths</h2><p>Remember carrying the one at school? Switches do that too! XOR gives the digit, AND catches the carry. Chain them together and they can add. Challenge them with any two numbers:</p><div class="row" id="a"></div><div class="row" id="b"></div><p id="sum" aria-live="polite"></p></section>
+<section class="blue"><h2>The chip: a whole city on a fingernail</h2><svg viewBox="0 0 200 140" role="img" aria-label="A chip with metal pins"><path d="M65 15v20M65 105v20" stroke="#3df5a7" stroke-width="6"/><path d="M83 15v20M83 105v20" stroke="#3df5a7" stroke-width="6"/><path d="M101 15v20M101 105v20" stroke="#3df5a7" stroke-width="6"/><path d="M119 15v20M119 105v20" stroke="#3df5a7" stroke-width="6"/><path d="M137 15v20M137 105v20" stroke="#3df5a7" stroke-width="6"/><rect x="50" y="30" width="100" height="80" rx="8" fill="#111" stroke="#fff"/><text x="78" y="76" fill="#3df5a7">CHIP</text></svg><p>Joining transistors one wire at a time? Too slow! In 1958 and 1959, Jack Kilby and Robert Noyce showed how to build many parts together on one piece of material: the <b>integrated circuit</b>, the chip.</p><p>Intel’s 4004 of 1971 had about 2,300 transistors. Your phone's chips hold <b>BILLIONS</b>, printed with light, layer upon layer. A whole city, smaller than your fingernail!</p></section>
+<section class="red"><h2>The CPU: the busy worker</h2><p>Meet the worker who never rests: the <b>CPU</b>. Fetch an instruction, decode it, do it, again! Billions of times a second. And the instructions? Numbers too! Now YOU be its heartbeat. Press Tick:</p><ol id="program"><li>Load 5</li><li>Add 3</li><li>Store the result</li><li>Show it</li></ol><div class="row"><button class="w" id="tick">Tick</button><span id="cpu" aria-live="polite">Waiting</span></div></section>
+<section class="green"><h2>RAM: the work table</h2><svg viewBox="0 0 200 140" role="img" aria-label="RAM drawn as a grid of tiny boxes holding bits"><rect x="20" y="30" width="17" height="24" rx="3" fill="#3df5a7" class=blink/><rect x="20" y="60" width="17" height="24" rx="3" fill="#3df5a7" /><rect x="20" y="90" width="17" height="24" rx="3" fill="#ff5da2" /><rect x="41" y="30" width="17" height="24" rx="3" fill="#3df5a7" /><rect x="41" y="60" width="17" height="24" rx="3" fill="#ff5da2" /><rect x="41" y="90" width="17" height="24" rx="3" fill="#3df5a7" class=blink/><rect x="62" y="30" width="17" height="24" rx="3" fill="#ff5da2" /><rect x="62" y="60" width="17" height="24" rx="3" fill="#3df5a7" /><rect x="62" y="90" width="17" height="24" rx="3" fill="#3df5a7" /><rect x="83" y="30" width="17" height="24" rx="3" fill="#3df5a7" /><rect x="83" y="60" width="17" height="24" rx="3" fill="#3df5a7" class=blink/><rect x="83" y="90" width="17" height="24" rx="3" fill="#ff5da2" /><rect x="104" y="30" width="17" height="24" rx="3" fill="#3df5a7" /><rect x="104" y="60" width="17" height="24" rx="3" fill="#ff5da2" /><rect x="104" y="90" width="17" height="24" rx="3" fill="#3df5a7" /><rect x="125" y="30" width="17" height="24" rx="3" fill="#ff5da2" class=blink/><rect x="125" y="60" width="17" height="24" rx="3" fill="#3df5a7" /><rect x="125" y="90" width="17" height="24" rx="3" fill="#3df5a7" /><rect x="146" y="30" width="17" height="24" rx="3" fill="#3df5a7" /><rect x="146" y="60" width="17" height="24" rx="3" fill="#3df5a7" /><rect x="146" y="90" width="17" height="24" rx="3" fill="#ff5da2" class=blink/><rect x="167" y="30" width="17" height="24" rx="3" fill="#3df5a7" /><rect x="167" y="60" width="17" height="24" rx="3" fill="#ff5da2" /><rect x="167" y="90" width="17" height="24" rx="3" fill="#3df5a7" /></svg><p>Where does the CPU keep what it's working on? On its table, <b>RAM</b>: a huge grid of tiny boxes, each with its own address. Most RAM holds a bit as a little charge that keeps leaking, so it's topped up again and again. Cut the power and the table is wiped clean!</p><p>But switches can also REMEMBER! Feed a circuit's answer back into itself and it holds on. Press Set and watch it refuse to forget:</p><div class="row"><button class="w" id="set">Set</button><button class="w" id="reset">Reset</button><strong id="q" aria-live="polite">Stored: 0</strong></div></section>
+<section class="purple"><h2>And the CPU is NOT alone!</h2>
+<p>Imagine a whole crew living inside that thin slab in your pocket, all speaking one language: ON and OFF.</p>
+<p><b>Storage</b> is the keeper of your memories. Power off, battery dead, and your photos are still there! The <b>GPU</b> is the artist, doing huge piles of sums at once to paint your games. The <b>camera</b> catches light and turns it into numbers. The <b>microphone</b> does the same to your voice. The <b>radios</b> fling those numbers through thin air, so someone far away can hear you. The <b>battery</b> feeds them all, and the <b>motherboard</b> holds the family together.</p>
+<p>And that screen you're staring at right now? Millions of tiny dots, every single one obeying orders. Now YOU give the orders. Draw something!</p>
+<div class="row"><div id="screen"></div><div id="bytes"></div></div></section>
+<section class="pink"><h2>Meet the boss: the operating system</h2>
+<p>Picture all of them shouting at once. Music wants the processor. The camera wants it too. A message just arrived! Who goes first?</p>
+<p>That's the <b>operating system's</b> job. It gives each app a turn so fast that you think they're all running together. It hands out RAM, guards your files and feels every touch of your finger. Without it, your phone is a brilliant crowd with no leader. Be the boss for a moment:</p>
+<div class="row"><button class="w" id="turn">Give the next turn</button></div><p id="apps" aria-live="polite"></p></section>
+<section class="yellow"><h2>Now look at your phone again</h2>
+<p>Sand became transistors. Transistors became gates. Gates became memory and processors. Software brought them to life. And at the very bottom of it all, still, just <b>ON</b> and <b>OFF</b>.</p>
+<p>That's what got me. Something that runs games, does maths and keeps your memories is built from the simplest choice there is. So the next time something looks impossible, don't just stare at it. Ask: <b>what is it made of underneath?</b></p>
+<p>I asked. Now I want to build an operating system of my own, for phones and PCs, from the ground up. What will YOU take apart?</p></section>
+<script>
+function switches(id, count) {
+  const bits = Array(count).fill(0);
+  bits.forEach((_, i) => {
+    const btn = document.createElement("button");
+    btn.textContent = 0;
+    btn.setAttribute("aria-pressed", false);
+    btn.setAttribute("aria-label", `${id} switch ${i + 1}`);
+    btn.onclick = () => {
+      bits[i] = 1 - bits[i];
+      btn.textContent = bits[i];
+      btn.setAttribute("aria-pressed", bits[i] === 1);
+      update();
+    };
+    document.getElementById(id).append(btn);
+  });
+  return bits;
+}
+
+function add(a, b) {
+  let carry = 0, out = [];
+  for (let i = 3; i >= 0; i--) {
+    out.unshift(a[i] ^ b[i] ^ carry);
+    carry = (a[i] & b[i]) | (carry & (a[i] ^ b[i]));
+  }
+  return [carry, ...out];
+}
+
+const latch = (set, reset, q) => (reset ? 0 : set | q);
+
+const value = bits => parseInt(bits.join(""), 2);
+
+function update() {
+  const n = value(c);
+  document.getElementById("letter").textContent =
+    `Number ${n}` + (n >= 32 && n <= 126 ? `, the character "${String.fromCharCode(n)}"` : ", not a printable character");
+  const [x, y] = two;
+  document.getElementById("gates").textContent =
+    `AND (both on): ${x & y}. OR (at least one): ${x | y}. XOR (only one): ${x ^ y}.`;
+  const s = add(a, b);
+  document.getElementById("sum").textContent =
+    `${value(a)} + ${value(b)} = ${value(s)}. In bits: ${s.join("")}`;
+}
+
+switches("one", 1);
+const two = switches("two", 2), a = switches("a", 4), b = switches("b", 4), c = switches("c", 8);
+const $ = id => document.getElementById(id);
+
+let q = 0;
+function store(set, reset) { q = latch(set, reset, q); $("q").textContent = `Stored: ${q}`; }
+$("set").onclick = () => store(1, 0);
+$("reset").onclick = () => store(0, 1);
+
+let step = 0, reg = 0, mem = 0;
+const program = [
+  () => { reg = 5; return "CPU holds 5"; },
+  () => { reg += 3; return `CPU holds ${reg}`; },
+  () => { mem = reg; return `Memory holds ${mem}`; },
+  () => `Screen shows ${mem}`
+];
+$("tick").onclick = () => {
+  $("cpu").textContent = program[step]();
+  [...$("program").children].forEach((li, i) => li.classList.toggle("now", i === step));
+  step = (step + 1) % program.length;
+};
+
+const rows = Array.from({ length: 8 }, () => Array(8).fill(0));
+const showBytes = () => $("bytes").innerHTML = rows.map(r => r.join("")).join("<br>");
+rows.forEach((row, y) => row.forEach((_, x) => {
+  const px = document.createElement("button");
+  px.setAttribute("aria-label", `pixel row ${y + 1}, column ${x + 1}`);
+  px.setAttribute("aria-pressed", false);
+  px.onclick = () => {
+    row[x] = 1 - row[x];
+    px.setAttribute("aria-pressed", row[x] === 1);
+    showBytes();
+  };
+  $("screen").append(px);
+}));
+
+let turn = 0;
+const apps = ["Music", "Camera", "Messages"];
+$("turn").onclick = () => $("apps").textContent = `${apps[turn++ % apps.length]} is using the processor. The others wait.`;
+
+showBytes();
+update();
+</script>
+</body>
+</html>
